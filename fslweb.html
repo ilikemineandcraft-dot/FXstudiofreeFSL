@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FSLSTUDIO - Хромакей и Эффекты Minecraft</title>
+    <!-- Подключение шрифтов -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Press+Start+2P&display=swap" rel="stylesheet">
+    <!-- Иконки -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-color: #0f1115;
+            --card-bg: rgba(30, 34, 42, 0.7);
+            --primary: #e6b13a;
+            --primary-hover: #ffc94b;
+            --text-main: #ffffff;
+            --text-muted: #a0aab8;
+            --border-color: rgba(255, 255, 255, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+            /* Сложный фон с сеткой и свечением */
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(230, 177, 58, 0.08), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(58, 134, 230, 0.08), transparent 25%),
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 30px 30px, 30px 30px;
+        }
+
+        /* Контейнер */
+        .container {
+            width: 100%;
+            max-width: 600px;
+            padding: 40px 20px;
+            z-index: 2;
+        }
+
+        /* Заголовок */
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        h1 {
+            font-family: 'Press Start 2P', cursive; /* Пиксельный шрифт */
+            font-size: 2.5rem;
+            color: var(--text-main);
+            text-shadow: 0 0 10px rgba(255,255,255,0.3), 4px 4px 0px #000;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        /* Карточки */
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            transition: all 0.3s ease;
+            animation: fadeInUp 0.8s ease-out backwards;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--primary);
+            opacity: 0;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(230, 177, 58, 0.3);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 20px rgba(230, 177, 58, 0.1);
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        /* Иконки в карточках */
+        .icon-box {
+            font-size: 2rem;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 12px;
+            flex-shrink: 0;
+        }
+        
+        .icon-yellow { color: #f1c40f; text-shadow: 0 0 15px rgba(241, 196, 15, 0.5); }
+        .icon-green { color: #2ecc71; text-shadow: 0 0 15px rgba(46, 204, 113, 0.5); }
+        .icon-white { color: #ecf0f1; text-shadow: 0 0 15px rgba(236, 240, 241, 0.5); }
+
+        /* Текст в карточках */
+        .card-content h3 {
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+            font-weight: 800;
+        }
+
+        .card-content p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* Блок с версией */
+        .version-box {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 12px 20px;
+            border-radius: 12px;
+            margin-top: 20px;
+            border: 1px solid var(--border-color);
+        }
+
+        .version-box span:first-child {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .version-badge {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 6px 16px;
+            border-radius: 8px;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 0.8rem;
+            color: var(--primary);
+        }
+
+        /* Кнопки */
+        .buttons-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            padding: 18px;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 800;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #000;
+            box-shadow: 0 4px 15px rgba(230, 177, 58, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-hover);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(230, 177, 58, 0.5);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-main);
+            border: 2px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: var(--text-muted);
+            transform: translateY(-3px);
+        }
+
+        .btn i {
+            font-size: 1.2rem;
+        }
+
+        /* Анимации */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Задержки анимации для карточек */
+        .card:nth-child(1) { animation-delay: 0.1s; }
+        .card:nth-child(2) { animation-delay: 0.2s; }
+        .card:nth-child(3) { animation-delay: 0.3s; }
+        .card:nth-child(4) { animation-delay: 0.4s; }
+
+        /* Адаптивность */
+        @media (max-width: 480px) {
+            h1 { font-size: 1.8rem; }
+            .card { padding: 16px; gap: 15px; }
+            .icon-box { width: 45px; height: 45px; font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Шапка -->
+        <header class="header">
+            <h1>FSLSTUDIO</h1>
+            <p class="subtitle">Minecraft-эффекты для TikTok, Reels и Shorts</p>
+        </header>
+
+        <!-- Карточки функций (по скриншоту) -->
+        <div class="card">
+            <div class="icon-box icon-yellow">
+                <i class="fa-solid fa-bolt"></i>
+            </div>
+            <div class="card-content">
+                <h3>154 эффекта и переходов</h3>
+                <p>тотем, сундуки, карта сокровищ, мобы, салют, экран смерти...</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="icon-box icon-green">
+                <i class="fa-solid fa-puzzle-piece"></i>
+            </div>
+            <div class="card-content">
+                <h3>Студия и шаблоны</h3>
+                <p>собирайте сцены из слоёв со своими картинками</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="icon-box icon-white">
+                <i class="fa-solid fa-clapperboard"></i>
+            </div>
+            <div class="card-content">
+                <h3>Экспорт для CapCut</h3>
+                <p>хромакей, чёрный фон, прозрачный WebM и PNG</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-content" style="width: 100%;">
+                <h3>Оригинальные ресурсы игры</h3>
+                <p>Чтобы всё выглядело в точности как в Minecraft, приложение один раз скачивает официальный клиент с серверов Mojang и берёт из него текстуры, модели и шрифт (~45 МБ трафика). Дальше работает офлайн.</p>
+                
+                <div class="version-box">
+                    <span>Версия</span>
+                    <span class="version-badge">26.3</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Блок кнопок со ссылками -->
+        <div class="buttons-container">
+            <!-- Главная кнопка (Скачать Android) -->
+            <a href="https://github.com/ilikemineandcraft-dot/Xxstudiofreev1/releases/download/%D0%A0%D0%B5%D0%BB%D0%B8%D0%B7/FSLstudio_1.apk" class="btn btn-primary" target="_blank">
+                <i class="fa-brands fa-android"></i>
+                Скачать текстуры и начать (APK)
+            </a>
+
+            <!-- Ссылка на сайт -->
+            <a href="https://ilikemineandcraft-dot.github.io/Xxstudiofreev1/" class="btn btn-secondary" target="_blank">
+                <i class="fa-solid fa-globe"></i>
+                Перейти на сайт (Web версия)
+            </a>
+
+            <!-- Ссылка на исходный код -->
+            <a href="https://github.com/ilikemineandcraft-dot/Xxstudiofreev1/archive/refs/tags/%D0%A0%D0%B5%D0%BB%D0%B8%D0%B7.zip" class="btn btn-secondary" target="_blank">
+                <i class="fa-solid fa-code"></i>
+                Скачать исходный код (.zip)
+            </a>
+        </div>
+    </div>
+
+</body>
+</html>
