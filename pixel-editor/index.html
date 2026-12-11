@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#14161a">
+  <title>Pixel Editor · FXstudio</title>
+  <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="studio.css">
+<link rel="stylesheet" href="android-design.css">
+<style>#libraryBtn,#blockBtn{display:none!important}.pf-lite-quality{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0}.pf-lite-quality button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:38px}.pf-lite-lock,.pf-lite-quality img{width:16px;height:16px}.pf-lite-lock{position:absolute;right:6px;top:6px}.pf-lite-locked{position:relative;border-color:#b7883e60!important}</style></head>
+<body>
+<div id="app" class="app-shell">
+  <header class="topbar"><button id="backBtn" aria-label="Назад"></button>
+    <div class="brand"><div class="logo" aria-hidden="true">PF</div><div><strong>Pixel Editor</strong><span>FXstudio · Текстуры</span></div></div>
+    <div class="project-head">
+      <input id="projectName" value="Новая текстура" aria-label="Название проекта">
+      <span id="saveState" class="save-state dirty">Новый проект</span>
+    </div>
+    <div class="top-actions">
+      <button id="undoBtn" class="icon-only" title="Отменить (Ctrl+Z)">↶</button><button id="redoBtn" class="icon-only" title="Повторить (Ctrl+Y)">↷</button>
+      <button id="newBtn">Новый</button><button id="openBtn">Импорт</button><button id="galleryBtn">Проекты</button>
+      <button id="saveBtn" class="accent">Сохранить проект</button><button id="exportBtn">Экспорт PNG</button>
+      <button id="fileBtn" class="icon-only" aria-label="Файл"></button>
+    </div>
+  </header>
+
+  <main id="workspace" class="workspace">
+    <div class="workspace-toolbar"><span id="canvasDims">16 × 16</span>
+      <button id="fitBtn">Вписать</button><button id="zoom100Btn">100%</button>
+      <select id="zoomSelect" aria-label="Масштаб"><option value="0.25">25%</option><option value="0.5">50%</option><option value="1">100%</option><option value="2">200%</option><option value="4">400%</option><option value="8">800%</option><option value="16" selected>1600%</option><option value="32">3200%</option><option value="64">6400%</option></select>
+      <label class="check"><input id="gridToggle" type="checkbox" checked> Сетка</label><button id="backgroundCustomBtn" class="pf-background-custom" type="button" hidden aria-label="Выбрать цвет фона"><span></span></button><button id="backgroundCycleBtn" class="pf-background-cycle" type="button" aria-label="Фон предпросмотра">PNG</button>
+      
+      <span id="hoverInfo">x — · y —</span>
+    </div>
+    <div id="viewport" class="viewport" tabindex="0" aria-label="Рабочая область редактора. Space и перетаскивание для панорамирования, колесо для масштаба.">
+      <div id="stage" class="stage">
+        <canvas id="displayCanvas" aria-label="Холст текстуры"></canvas>
+        <canvas id="overlayCanvas" aria-hidden="true"></canvas>
+      </div>
+      <div id="emptyHint" class="empty-hint">Два пальца — отмена · Щипок — масштаб</div>
+    </div>
+
+  </main>
+
+  <button type="button" id="pfSplit21492" class="pf-split21492" role="separator" aria-label="Размер панели инструментов" aria-orientation="horizontal" aria-controls="pfDock21492" title="Перетащите для изменения размера; двойное нажатие — сброс"><span aria-hidden="true"></span></button>
+  <section id="pfDock21492" class="pf-dock"><div class="pf-quick"><input id="quickColor" class="pf-color-value" type="text" value="#72f06a" hidden aria-hidden="true"><button id="quickColorBtn" class="pf-color" type="button" aria-label="Выбрать основной цвет"><span></span></button><div id="quickPalette" class="pf-quick-palette" aria-label="Палитра"></div><button id="quickBrush" aria-label="Размер кисти">1 px</button></div><aside class="toolbar" aria-label="Инструменты"><div class="tool-group"><button class="tool active" data-tool="pencil" title="Карандаш (B)">✎<b>Карандаш</b></button><button class="tool" data-tool="eraser" title="Ластик (E)">⌫<b>Ластик</b></button><button class="tool" data-tool="fill" title="Заливка (F)">▣<b>Заливка</b></button><button class="tool" data-tool="picker" title="Пипетка (I)">◉<b>Пипетка</b></button><button class="tool" data-tool="line" title="Линия (L)">╱<b>Линия</b></button><button class="tool" data-tool="rect" title="Прямоугольник (R)">□<b>Рамка</b></button><button class="tool" data-tool="ellipse" title="Эллипс (O)">○<b>Эллипс</b></button><button class="tool" data-tool="select" title="Выделение (M)">⌗<b>Выделение</b></button><button id="clearSelectionBtn" title="Снять выделение">×<b>Снять</b></button><button id="copyQuickBtn" aria-label="Копировать выделение"></button><button class="tool" data-tool="lighten" title="Осветление">☀<b>Светлее</b></button><button class="tool" data-tool="darken" title="Затемнение">◐<b>Темнее</b></button><button class="tool" data-tool="noise" title="Зерно">✣<b>Зерно</b></button><button class="tool" data-tool="smooth" title="Сглаживание / растирание"><b>Сглаж.</b></button><button id="panBtn" aria-pressed="false"></button></div></aside><nav class="pf-docknav" aria-label="Панели редактора"><button id="layersQuickBtn" aria-label="Слои"></button><button id="filterBtn" aria-label="Фильтры"></button><button id="recolorBtn"></button><button id="menuBtn" aria-label="Настройки"></button></nav></section>
+  <aside id="inspector" class="inspector">
+    <div class="inspector-head"><nav id="tabs" role="tablist"><button data-tab="tool" class="active" role="tab">Инструмент</button><button data-tab="layers" role="tab">Слои</button><button data-tab="minecraft" role="tab">Minecraft</button></nav><button id="closeInspector" aria-label="Закрыть">×</button></div>
+    <section class="tab active" data-panel="tool">
+      <div class="panel"><h3>Цвета</h3><div class="colors">
+        <div class="pf-color-field"><span>Основной</span><input id="primaryColor" type="text" value="#72f06a" hidden><button id="primaryColorBtn" class="pf-color-control" type="button" aria-label="Выбрать основной цвет"><span></span><code>#72F06A</code></button></div>
+        <button id="swapColorsBtn" title="Поменять цвета">↔</button>
+        <div class="pf-color-field"><span>Вторичный</span><input id="secondaryColor" type="text" value="#17211b" hidden><button id="secondaryColorBtn" class="pf-color-control" type="button" aria-label="Выбрать вторичный цвет"><span></span><code>#17211B</code></button></div>
+      </div><div id="palette" class="palette"></div></div>
+      <div class="panel"><h3>Кисть</h3><label>Размер <input id="brushSize" type="range" min="1" max="16" value="1"><output id="brushSizeOut">1 px</output></label><label>Форма <select id="brushShape"><option value="square">Квадрат</option><option value="circle">Круг</option></select></label></div>
+      <div class="panel pf-tone-controls" id="toneControls" hidden>
+        <div class="pf-tone-head"><h3 id="toneTitle">Настройки тени</h3><span id="toneDeltaBadge" class="pf-tone-badge">−18 RGB</span></div>
+        <div class="pf-tone-row"><label for="toneStrengthRange">Сила</label><input id="toneStrengthRange" type="range" min="1" max="100" step="1" value="100"><input id="toneStrengthNumber" type="number" min="1" max="100" step="1" value="100" aria-label="Точная сила эффекта"></div>
+        <div class="pf-tone-row"><label for="toneSoftnessRange">Мягкость</label><input id="toneSoftnessRange" type="range" min="0" max="100" step="1" value="0"><input id="toneSoftnessNumber" type="number" min="0" max="100" step="1" value="0" aria-label="Точная мягкость перехода"></div>
+        <label class="pf-tone-accumulate"><input id="toneAccumulate" type="checkbox" checked> Накопление при повторном нанесении</label>
+        <div class="pf-tone-preview"><canvas id="tonePreviewCanvas" width="64" height="48" aria-label="Предпросмотр кисти"></canvas><div class="pf-tone-preview-copy"><strong>Предпросмотр на сером пикселе</strong><span id="tonePreviewText">#808080 → #6E6E6E · −18 RGB</span><small id="toneSoftnessHint">Мягкость влияет на края кисти размером от 3 px.</small></div></div>
+        <p>Параметры применяются сразу. При выключенном накоплении перекрытия внутри одного штриха не усиливают эффект.</p>
+      </div>
+      <div class="panel"><h3>Холст и жесты</h3><label>Основные линии <input id="majorLinesToggle" type="checkbox"></label><label >Шаг сетки <select id="majorGrid"><option>2</option><option>4</option><option selected>8</option><option>16</option></select></label><label>Отмена двумя пальцами <input id="tapUndoToggle" type="checkbox" checked></label><label>Повтор тремя пальцами <input id="tapRedoToggle" type="checkbox" checked></label><p>Короткое касание без движения на холсте. Щипок масштабирует, два пальца перемещают холст.</p></div><details class="panel pf-key-help21495" id="pfKeysHelp21495"><summary>Горячие клавиши</summary><p>Работают независимо от раскладки. В текстовых полях сохраняется обычное управление.</p></details><div class="panel"><h3>Заливка</h3><label>По контуру видимых слоёв <input id="fillReferenceToggle21493" type="checkbox"></label><p>Учитывает границы всех видимых слоёв, но рисует только на активном слое.</p></div><div class="panel"><h3>Симметрия и края</h3><label>Симметрия <select id="symmetry"><option value="none">Нет</option><option value="x">По вертикали</option><option value="y">По горизонтали</option><option value="xy">По обеим осям</option></select></label><div class="split"><label class="check"><input id="wrapX" type="checkbox"> Повтор X</label><label class="check"><input id="wrapY" type="checkbox"> Повтор Y</label></div></div>
+      <div class="panel"><h3>Перекрас и текстура</h3><div class="button-grid"><button id="fastRecolorBtn">Быстрый перекрас</button><button id="filterPanelBtn">Фильтры</button></div><p>Детерминированная покраска по яркости, краям и палитре.</p><button id="smartPaintBtn" class="accent full">Процедурная покраска</button></div>
+      <div class="panel"><h3>Выделение</h3><div class="button-grid"><button id="selectionCopyBtn">Копировать</button><button id="selectionCutBtn">Вырезать</button><button id="selectionPaste21483" disabled>Вставить</button><button id="selectionDeleteBtn">Удалить пиксели</button></div></div><div class="panel"><h3>Быстрые операции</h3><div class="button-grid"><button id="flipXBtn">Отразить X</button><button id="flipYBtn">Отразить Y</button><button id="outlineBtn">Обводка</button><button id="clearLayerBtn" class="danger">Очистить слой</button></div></div>
+    </section>
+    <section class="tab" data-panel="layers">
+      <div class="panel pf-layer-panel21484"><div class="panel-title pf-layer-header21484"><h3>Слои</h3><div><button id="addLayerBtn" title="Новый слой">＋ Слой</button><button id="duplicateLayerBtn" title="Дублировать">Копия</button></div></div><div id="layersList" class="layers-list" role="group" aria-label="Список слоёв"></div><div class="button-grid pf-layer-actions21484"><button id="layerUpBtn">Выше</button><button id="layerDownBtn">Ниже</button><button id="mergeDownBtn">Объединить вниз</button><button id="deleteLayerBtn" class="danger">Удалить</button></div></div>
+      <div class="panel pf-layer-properties21484"><label>Непрозрачность <input id="layerOpacity" type="range" min="0" max="100" value="100"><output id="layerOpacityOut">100%</output></label><label>Режим <select id="layerBlend"><option value="source-over">Обычный</option><option value="multiply">Multiply</option><option value="screen">Screen</option><option value="overlay">Overlay</option><option value="lighter">Add</option></select></label></div>
+    </section>
+    <section class="tab" data-panel="minecraft">
+      <div class="panel"><h3>Повтор текстуры 3×3</h3><canvas id="tilePreview" width="192" height="192"></canvas><div id="validator" class="validator"></div></div>
+      <div class="panel"><h3>Экспорт набора ресурсов</h3><label>Путь <input id="resourcePath" value="item/my_texture" placeholder="item/my_texture"></label><label>Pack format <input id="packFormat" type="number" min="1" value="34"></label><button id="resourcePackBtn" class="accent full">Собрать ZIP локально</button></div>
+      <div class="panel pf-project-panel21484"><h3>Проект</h3><div class="button-grid pf-project-grid21484"><button id="libraryBtn">В базу FXstudio</button><button id="blockBtn">Создать блок</button></div><div class="pf-project-files21484"><button id="downloadProjectBtn" class="full">Скачать .pforge.json</button><button id="openProjectBtn" class="full">Открыть .pforge.json</button></div><input id="projectFileInput" type="file" accept=".json,.pforge" hidden></div>
+    </section>
+  </aside>
+
+  <footer class="statusbar"><span id="statusTool">Карандаш · 1 px</span><span id="statusCanvas">16×16</span><span id="statusLayer">Слой 1</span><span id="statusHistory">История 0 MB</span><span id="statusZoom">1600%</span></footer>
+</div>
+<div id="drawerBackdrop" class="drawer-backdrop"></div>
+<div id="toastRegion" class="toasts" aria-live="polite"></div>
+<div id="modalBackdrop" class="modal-backdrop" aria-hidden="true"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><header><h2 id="modalTitle"></h2><button id="modalClose" aria-label="Закрыть">×</button></header><div id="modalBody" class="modal-body"></div><footer id="modalFooter"></footer></div></div>
+<input id="imageInput" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+<script src="app.js"></script>
+</body>
+</html>
