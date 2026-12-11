@@ -64653,9 +64653,10 @@ B.Armor374={iconId,kit};
 
   try {
     const obs = new MutationObserver(()=>{
-      document.querySelectorAll('.logo-big, .brand b, .splash .logo-big').forEach(el=>{
-        if (el && /FSLstudio|FSLstudio|Lite/i.test(el.textContent||''))
-          el.textContent = (el.textContent||'').replace(/FSLstudio(?:\s*Lite)?|FSLstudio/gi,'FSLstudio');
+      document.querySelectorAll('.logo-big, .brand b').forEach(el=>{
+        const was = el.textContent||'';
+        const now = was.replace(/FSLstudio(?:\s*Lite)?/gi,'FSLstudio');
+        if (now !== was) el.textContent = now;
       });
     });
     if (document.body) obs.observe(document.body, {childList:true, subtree:true, characterData:true});
